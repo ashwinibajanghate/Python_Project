@@ -50,7 +50,7 @@ df['job_skills'] = df['job_skills'].apply(lambda x: ast.literal_eval(x) if pd.no
 To focus my analysis on the India job market, I apply filters to the dataset, narrowing down to roles based in India.
 
 ```python
-df_US = df[df['job_country'] == 'United States']
+df_US = df[df['job_country'] == 'India']
 ```
 
 # The Analysis
