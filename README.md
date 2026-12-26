@@ -20,7 +20,7 @@ plt.show()
 
 ### Results
 
-![Visualization of Top Skills for Data Nerds](images\skill_demand.png)
+![Visualization of Top Skills for Data Nerds](images/skill_demand.png)
 
 ### Insights
 
@@ -29,6 +29,10 @@ plt.show()
 - Data Engineers require more specialized technical skills (Spark, AWS, Azure) compared to Data Analysts and Data Scientists who are expected to be proficient in more general data management and analysis tools (Excel, Tableau).
 
 ## 2. How are in-demand skills trending for Data Analysts?
+
+To find how skills are trending in 2023 for Data Analysts, I filtered data analyst positions and grouped the skills by the month of the job postings. This got me the top 5 skills of data analysts by month, showing how popular skills were throughout 2023.
+
+View my notebook with detailed steps here: [3_Skills_Trend.ipynb](3_Skills_Trend.ipynb)
 
 ### Visualize Data
 
@@ -45,10 +49,69 @@ plt.show()
 
 ### Results
 
-![Trending Top Skills for Data Analysts in India](images\skill_trends.png)
+![Trending Top Skills for Data Analysts in India](images/skill_trends.png)
 *Bar graph visualizing the trending top skills for data analysts in India in 2023.*
 
 ### Insights
+
 - SQL remains the most consistently demanded skill throughout the year, although it shows a gradual decrease in demand.
 - Python showed an overall upward trend, increasing from around 38% in January to 44% in December, indicating growing demand for Python skills.
 - Power BI experienced significant growth towards the end of the year, reaching approximately 35% in December, while Excel maintained relatively stable demand around 35–43%.
+
+## 3. How well do jobs and skills pay for Data Analysts?
+
+To identify the highest-paying roles and skills, I only got jobs in the India and looked at their median salary. But first I looked at the salary distributions of common data jobs like Data Scientist, Data Engineer, and Data Analyst, to get an idea of which jobs are paid the most.
+
+View my notebook with detailed steps here: [4_Salary_Analysis.ipynb](4_Salary_Analysis.ipynb)
+
+### Salary Analysis for Data Nerds
+
+#### Visualize Data
+
+```python
+sns.boxplot(data=df_ind_top6, x='salary_year_avg', y='job_title_short', order=job_order)
+
+ticks_x = plt.FuncFormatter(lambda y, pos: f'${int(y/1000)}K')
+plt.gca().xaxis.set_major_formatter(ticks_x)
+plt.show()
+```
+
+#### Results
+
+![Salary Distributions of Data Jobs in India](images/salary_analysis.png)
+*Box plot visualizing the salary distributions for the top 6 data job titles.*
+
+#### Insights
+
+- Machine Learning Engineers have the widest salary range, reaching approximately $270K, indicating significant variation in compensation.
+- Data Scientists and Data Engineers have relatively high median salaries, around $115K–$120K, compared to most other roles.
+- Software Engineers and Senior Data Engineers show tightly clustered salary distributions, while outliers indicate a few individuals earning significantly above or below the typical range.
+
+### Highest Paid & Most Demanded Skills for Data Analysts
+
+Next, I narrowed my analysis and focused only on data analyst roles. I looked at the highest-paid skills and the most in-demand skills. I used two bar charts to showcase these.
+
+#### Visualize Data
+
+```python
+fig, ax = plt.subplots(2, 1)  
+# Top 10 Highest Paid Skills for Data Analysts
+sns.barplot(data=df_da_top_pay, x='median', y=df_da_top_pay.index, hue='median', ax=ax[0], palette='dark:b_r')
+
+# Top 10 Most In-Demand Skills for Data Analystsr')
+sns.barplot(data=df_da_skills, x='median', y=df_da_skills.index, hue='median', ax=ax[1], palette='light:b')
+
+plt.show()
+```
+
+#### Results
+
+Here's the breakdown of the highest-paid & most in-demand skills for data analysts in India:
+![The Highest Paid & Most In-Demand Skills for Data Analysts in India](images/highest_paid_&_in_demand.png)
+*Two separate bar graphs visualizing the highest paid skills and most in-demand skills for data analysts in India.*
+
+#### Insights
+
+- The top graph shows specialized technical skills like Pyspark, Linux, Gitlab, MySQL, and PostgreSQL are associated with higher salaries, reaching up to $165K, suggesting that advanced technical proficiency can increase earning potential.
+- The bottom graph highlights that foundational skills like Spark, Power BI, and Tableau are the most in-demand, with median salaries ranging from approximately $108K to $112K.
+- High-paying skills differ from the most in-demand skills, suggesting that combining specialized technical skills with popular tools like Python, SQL, and Power BI can improve career opportunities.
