@@ -1,3 +1,58 @@
+# Overview
+
+This project was created out of a desire to navigate and understand the job market more effectively. It delves into the top-paying and in-demand skills to help find optimal job opportunities for data analysts.
+
+# The Questions
+
+Below are the questions I want to answer in my project:
+
+1. What are the skills most in demand for the top 3 most popular data roles?
+2. How are in-demand skills trending for Data Analysts?
+3. How well do jobs and skills pay for Data Analysts?
+4. What are the optimal skills for data analysts to learn? (High Demand AND High Paying)
+
+# Tools I Used
+For my deep dive into the data analyst job market, I harnessed the power of several key tools:
+
+- Python: The backbone of my analysis, allowing me to analyze the data and find critical insights.I also used the following Python libraries:
+- Pandas Library: This was used to analyze the data.
+- Matplotlib Library: I visualized the data.
+- Seaborn Library: Helped me create more advanced visuals.
+- Jupyter Notebooks: The tool I used to run my Python scripts which let me easily include my notes and analysis.
+- Visual Studio Code: My go-to for executing my Python scripts.
+- Git & GitHub: Essential for version control and sharing my Python code and analysis, ensuring collaboration and project tracking.
+
+# Data Preparation and Cleanup
+
+This section outlines the steps taken to prepare the data for analysis, ensuring accuracy and usability.
+
+## Import & Clean Up Data
+I start by importing necessary libraries and loading the dataset, followed by initial data cleaning tasks to ensure data quality.
+
+```python
+# Importing Libraries
+import ast
+import pandas as pd
+import seaborn as sns
+from datasets import load_dataset
+import matplotlib.pyplot as plt  
+
+# Loading Data
+dataset = load_dataset('lukebarousse/data_jobs')
+df = dataset['train'].to_pandas()
+
+# Data Cleanup
+df['job_posted_date'] = pd.to_datetime(df['job_posted_date'])
+df['job_skills'] = df['job_skills'].apply(lambda x: ast.literal_eval(x) if pd.notna(x) else x)
+```
+
+## Filter India Jobs
+To focus my analysis on the India job market, I apply filters to the dataset, narrowing down to roles based in India.
+
+```python
+df_US = df[df['job_country'] == 'United States']
+```
+
 # The Analysis
 
 ## 1. What are the most in demand skills for the top 3 most popular data roles?
@@ -53,7 +108,7 @@ plt.show()
 
 ![Trending Top Skills for Data Analysts in India](images/skill_trends.png)
 
-*Bar graph visualizing the trending top skills for data analysts in India in 2023.*
+*Line graph visualizing the trending top skills for data analysts in India in 2023.*
 
 ### Insights
 
@@ -155,3 +210,22 @@ plt.show()
 - `Programming` skills (colored blue) SQL, Python, and R are important programming skills, with SQL having the highest job demand (approximately 49%) and Python offering a median salary of around $96K.
 - `Analyst Tools` (colored orange) like Looker, Power BI, Spark, Tableau, and PowerPoint offer the highest median salaries (approximately $108K–$111K), making analyst tools valuable for better-paying opportunities.
 - `Cloud` services (colored green) like Azure, AWS, and Oracle have comparatively lower median salaries, while Spark-related `libraries` (colored red) and technologies show strong earning potential despite appearing in fewer job postings.
+
+# What I Learned
+
+Throughout this project, I deepened my understanding of the data analyst job market and enhanced my technical skills in Python, especially in data manipulation and visualization. Here are a few specific things I learned:
+
+- Advanced Python Usage: Utilizing libraries such as Pandas for data manipulation, Seaborn and Matplotlib for data visualization, and other libraries helped me perform complex data analysis tasks more efficiently.
+- Data Cleaning Importance: I learned that thorough data cleaning and preparation are crucial before any analysis can be conducted, ensuring the accuracy of insights derived from the data.
+- Strategic Skill Analysis: The project emphasized the importance of aligning one's skills with market demand. Understanding the relationship between skill demand, salary, and job availability allows for more strategic career planning in the tech industry.
+
+# Insights
+
+This project provided several general insights into the data job market for analysts:
+
+- Skill Demand and Salary Correlation: There is a clear correlation between the demand for specific skills and the salaries these skills command. Advanced and specialized skills like Python and Spark often lead to higher salaries.
+- Market Trends: There are changing trends in skill demand, highlighting the dynamic nature of the data job market. Keeping up with these trends is essential for career growth in data analytics.
+- Economic Value of Skills: Understanding which skills are both in-demand and well-compensated can guide data analysts in prioritizing learning to maximize their economic returns.
+
+# Conclusion
+This exploration into the data analyst job market has been incredibly informative, highlighting the critical skills and trends that shape this evolving field. The insights I got enhance my understanding and provide actionable guidance for anyone looking to advance their career in data analytics. As the market continues to change, ongoing analysis will be essential to stay ahead in data analytics.
