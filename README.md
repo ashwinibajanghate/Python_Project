@@ -27,3 +27,28 @@ plt.show()
 - Python is a versatile skill, highly demanded across all three roles, but most prominently for Data Scientists (70%) and Data Engineers (61%).
 - SQL is the most requested skill for Data Analysts and Data Scientists, with it in over half the job postings for both roles. For Data Engineers, Python is the most sought-after skill, appearing in 68% of job postings.
 - Data Engineers require more specialized technical skills (Spark, AWS, Azure) compared to Data Analysts and Data Scientists who are expected to be proficient in more general data management and analysis tools (Excel, Tableau).
+
+## 2. How are in-demand skills trending for Data Analysts?
+
+### Visualize Data
+
+```python
+from matplotlib.ticker import PercentFormatter
+
+df_plot = df_da_ind_percent.iloc[:,:5]
+sns.lineplot(data=df_plot, dashes=False, palette='tab10', legend=False)
+
+plt.gca().yaxis.set_major_formatter(PercentFormatter())
+
+plt.show()
+```
+
+### Results
+
+![Trending Top Skills for Data Analysts in India](images\skill_trends.png)
+*Bar graph visualizing the trending top skills for data analysts in India in 2023.*
+
+### Insights
+- SQL remains the most consistently demanded skill throughout the year, although it shows a gradual decrease in demand.
+- Python showed an overall upward trend, increasing from around 38% in January to 44% in December, indicating growing demand for Python skills.
+- Power BI experienced significant growth towards the end of the year, reaching approximately 35% in December, while Excel maintained relatively stable demand around 35–43%.
