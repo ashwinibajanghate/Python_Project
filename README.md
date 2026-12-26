@@ -22,6 +22,8 @@ plt.show()
 
 ![Visualization of Top Skills for Data Nerds](images/skill_demand.png)
 
+*Bar graph visualizing the salary for the top 3 data roles and their top 5 skills associated with each.*
+
 ### Insights
 
 - Python is a versatile skill, highly demanded across all three roles, but most prominently for Data Scientists (70%) and Data Engineers (61%).
@@ -50,6 +52,7 @@ plt.show()
 ### Results
 
 ![Trending Top Skills for Data Analysts in India](images/skill_trends.png)
+
 *Bar graph visualizing the trending top skills for data analysts in India in 2023.*
 
 ### Insights
@@ -79,6 +82,7 @@ plt.show()
 #### Results
 
 ![Salary Distributions of Data Jobs in India](images/salary_analysis.png)
+
 *Box plot visualizing the salary distributions for the top 6 data job titles.*
 
 #### Insights
@@ -108,6 +112,7 @@ plt.show()
 
 Here's the breakdown of the highest-paid & most in-demand skills for data analysts in India:
 ![The Highest Paid & Most In-Demand Skills for Data Analysts in India](images/highest_paid_&_in_demand.png)
+
 *Two separate bar graphs visualizing the highest paid skills and most in-demand skills for data analysts in India.*
 
 #### Insights
@@ -115,3 +120,38 @@ Here's the breakdown of the highest-paid & most in-demand skills for data analys
 - The top graph shows specialized technical skills like Pyspark, Linux, Gitlab, MySQL, and PostgreSQL are associated with higher salaries, reaching up to $165K, suggesting that advanced technical proficiency can increase earning potential.
 - The bottom graph highlights that foundational skills like Spark, Power BI, and Tableau are the most in-demand, with median salaries ranging from approximately $108K to $112K.
 - High-paying skills differ from the most in-demand skills, suggesting that combining specialized technical skills with popular tools like Python, SQL, and Power BI can improve career opportunities.
+
+## 4.What is the most optimal skill to learn for Data Analysts?
+
+To identify the most optimal skills to learn ( the ones that are the highest paid and highest in demand) I calculated the percent of skill demand and the median salary of these skills. To easily identify which are the most optimal skills to learn.
+
+View my notebook with detailed steps here: [5_Optimal_Skills.ipynb](5_Optimal_Skills.ipynb)
+
+#### Visualize Data
+
+```python
+import matplotlib.pyplot as plt
+
+df_plot = sns.scatterplot(data=df_new_plot, x='skill_percent', y='median_salary', hue='technology')
+
+df_plot.annotate(
+        txt,
+        (x, y),
+        xytext=offset,
+        textcoords='offset points',
+        fontsize=9,
+        arrowprops=dict(arrowstyle='-', color='gray', lw=0.5)
+    )
+plt.show()
+```
+
+#### Results
+
+![ Most Optimal Skills for Data Analysts in India](images/optimal_skill.png)
+
+*A scatter plot visualizing the most optimal skills (high paying & high demand) for data analysts in India with color labels for technology.*
+
+#### Insights
+- `Programming` skills (colored blue) SQL, Python, and R are important programming skills, with SQL having the highest job demand (approximately 49%) and Python offering a median salary of around $96K.
+- `Analyst Tools` (colored orange) like Looker, Power BI, Spark, Tableau, and PowerPoint offer the highest median salaries (approximately $108K–$111K), making analyst tools valuable for better-paying opportunities.
+- `Cloud` services (colored green) like Azure, AWS, and Oracle have comparatively lower median salaries, while Spark-related `libraries` (colored red) and technologies show strong earning potential despite appearing in fewer job postings.
